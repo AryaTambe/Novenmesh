@@ -22,7 +22,7 @@
 - Added a contrasting border to the back-to-top button so it remains visible over the lime callout.
 - Checked the full-width ticker and pinned Rules cards at mobile and desktop sizes; sampled the new mobile transition to confirm the gentler movement, no blank handoff, and one settled card at a time.
 - Added a compact final footer credit for NAVONMESH with a heart-symbol maker credit and LinkedIn/GitHub links kept together.
-- Reduced the NAVONMESH logo size and added the supplied Kirti M. Doongursee College logo beside it in the hero.
+- Removed the trial college logo and centered the smaller NAVONMESH mark on mobile.
 
 ## Next
 - Recheck on the user's device and continue with any remaining visual feedback.
