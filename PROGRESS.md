@@ -11,7 +11,8 @@
 - Confirmed the live map uses straight Leaflet polylines between stop markers.
 - Replaced the straight lines with routed OpenStreetMap road/walking geometry, keeping the existing stop markers and route controls.
 - Updated the metro route origin to the user's Exit A2 pin in front of Siddhivinayak Library, including the outbound Google Maps link.
-- Moved the tiffin notice before the rules section and styled it as a lime callout.
+- Moved the tiffin notice before Rules and made it a full-screen pinned lime panel that releases into the section.
+- Verified the notice pins for one viewport of scrolling at mobile size and releases cleanly into Rules; short-height and reduced-motion layouts fall back to normal flow.
 - Increased reporting-heading line spacing and offset the highlighted deadline phrase to prevent collisions; constrained the live countdown note so it wraps safely.
 - Restored the ticker's scroll-linked horizontal motion without duplicating its messages. Its movement now spans the time the band is visible, so the first and last text positions are reachable before it leaves the screen.
 - Removed the ticker's horizontal page gutters so the lime band runs full-bleed across the viewport without causing document overflow.
