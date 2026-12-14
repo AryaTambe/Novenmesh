@@ -48,7 +48,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;padding:120px var(--pad) 40px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;overflow:hidden;isolation:isolate}
 .hero-top{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,80px);align-items:center}
-.logo{width:clamp(220px,30vw,420px);height:auto;animation:logoIn 1.2s cubic-bezier(.2,.8,.2,1) both}
+.brand-pair{display:flex;align-items:center;gap:clamp(12px,2vw,28px);min-width:0}
+.logo{width:clamp(160px,21vw,300px);height:auto;animation:logoIn 1.2s cubic-bezier(.2,.8,.2,1) both}
+.college-logo{display:block;width:clamp(220px,25vw,360px);height:auto;border-radius:4px;background:#fff;animation:logoIn 1.2s cubic-bezier(.2,.8,.2,1) .12s both}
 .hero-meta{display:grid;gap:14px;justify-items:start}
 .hero-meta .mono{color:var(--mute)}
 .hero-meta .big{font:400 clamp(20px,2.4vw,30px)/1.15 var(--anton);text-transform:uppercase;letter-spacing:.01em;color:var(--paper)}
@@ -261,6 +263,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   .menu{margin-left:auto}
   .strip .deadline{display:none}
   .hero-top{grid-template-columns:1fr}
+  .brand-pair{gap:clamp(10px,3vw,16px)}
+  .logo{width:clamp(108px,37vw,170px)}
+  .college-logo{width:clamp(135px,43vw,190px)}
   .hero{padding-top:100px}
   .hero-foot{grid-template-columns:1fr}
   .pin-stage{padding-top:clamp(40px,6vh,52px);gap:10px}
@@ -368,7 +373,10 @@ ul,ol{margin:0;padding:0;list-style:none}
    <!-- HERO -->
    <section class="hero" aria-labelledby="hero-title">
     <div class="hero-top">
-     <img class="logo" src="nav-logo.png" alt="NAVONMESH, Innovation and Emergence of New Ideas">
+    <div class="brand-pair">
+     <img class="logo" src="nav-logo.png" width="1536" height="1024" alt="NAVONMESH, Innovation and Emergence of New Ideas">
+     <img class="college-logo" src="college-logo.png" width="1596" height="564" alt="Deccan Education Society's Kirti M. Doongursee College of Arts, Science and Commerce, Autonomous">
+    </div>
      <div class="hero-meta">
       <p class="mono">One-day hackathon · Kirti M. Doongursee College</p>
       <p class="big">Innovation and Emergence of New Ideas.</p>
