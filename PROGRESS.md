@@ -21,7 +21,7 @@
 - Replaced the Rules' large sideways slides with a restrained crossfade, alternating 18px vertical drift, and a slight scale change; used a smoother easing curve and overlapping handoffs. Scroll-frame layout reads are batched before style updates to reduce stutter.
 - Added a contrasting border to the back-to-top button so it remains visible over the lime callout.
 - Checked the full-width ticker and pinned Rules cards at mobile and desktop sizes; sampled the new mobile transition to confirm the gentler movement, no blank handoff, and one settled card at a time.
-- Added a compact footer credit with copyright, a "Made with love by Arya" line, and a link to Arya's GitHub profile.
+- Added a compact footer credit for NAVONMESH, a "Made with love by Arya" line, and a link to Arya's LinkedIn profile.
 
 ## Next
 - Recheck on the user's device and continue with any remaining visual feedback.
