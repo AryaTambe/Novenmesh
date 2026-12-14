@@ -162,6 +162,30 @@ ul,ol{margin:0;padding:0;list-style:none}
 .map-foot .legend span{display:flex;align-items:center;gap:8px}
 .map-foot .legend i{width:20px;height:4px;background:var(--c)}
 .map-caveat{margin-top:14px;font:500 13px/1.5 var(--mono);color:var(--dim);letter-spacing:.02em}
+.map-transition>.mapwrap{margin-inline:var(--pad)}
+.map-visual{min-width:0}
+.map-transition.is-pinned{position:relative;height:300vh;height:300svh}
+.map-transition.is-pinned>.mapwrap{position:sticky;top:0;z-index:0;height:100vh;height:100svh;grid-template-rows:minmax(0,1fr);overflow:hidden}
+.map-transition.is-pinned .map-visual{height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+.map-transition.is-pinned .missions{align-content:start}
+.map-transition.is-pinned #live-map{height:100%;min-height:0}
+.map-transition.is-pinned .map-caveat{margin:8px 12px 10px;font-size:11px;line-height:1.35}
+.map-transition.is-pinned>.heads-up{position:sticky;top:0;z-index:91;height:100vh;height:100svh}
+.map-transition.is-pinned .heads-up-panel{position:relative;height:100%;min-height:0;overflow:hidden;background:var(--lime);color:var(--ink);transform:translate3d(0,0,0);transition:transform .72s cubic-bezier(.16,1,.3,1)}
+.map-transition.is-pinned .heads-up.rise-ready:not(.in) .heads-up-panel{transform:translate3d(0,100%,0)}
+.map-transition.is-pinned .heads-up.in .heads-up-panel{transform:none}
+.map-transition.is-pinned .heads-up .wrap{height:100%;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);align-content:stretch}
+.map-transition.is-pinned .heads-up h2{align-self:start}
+.map-transition.is-pinned .heads-up .wrap>p:last-child{align-self:end}
+@media (max-width:899px){
+  .map-transition.is-pinned>.mapwrap{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .map-transition.is-pinned .missions button{min-height:0;padding:10px 12px}
+  .map-transition.is-pinned #live-map{height:100%;min-height:0}
+  .map-transition.is-pinned .map-caveat{margin:6px 10px 8px;font-size:10px}
+}
+@media (max-width:520px){
+  .map-transition.is-pinned .missions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 /* venue */
 .venue{display:grid;gap:clamp(32px,5vw,64px);align-items:end}
@@ -191,11 +215,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 .progress{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:90}
 .progress::after{content:"";position:absolute;inset:0;background:var(--lime);transform-origin:left;transform:scaleX(var(--p,0))}
-.heads-up{height:200vh;height:200svh;background:var(--lime);color:var(--ink);padding:0}
-.heads-up .wrap{position:sticky;top:0;height:100vh;height:100svh;display:grid;align-content:center;gap:16px;padding:clamp(48px,8vw,96px) 0}
+.heads-up{height:auto;padding:0}
+.heads-up-panel{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;background:var(--lime);color:var(--ink)}
+.heads-up .wrap{width:100%;display:grid;align-content:center;gap:clamp(18px,3vh,32px);padding:clamp(32px,5vh,72px) var(--pad)}
 .heads-up .mono{width:max-content;max-width:100%;padding:6px 10px;border:1px solid currentColor}
-.heads-up h2{font:400 clamp(40px,8.5vw,128px)/.96 var(--anton);text-transform:uppercase}
-.heads-up p{max-width:44ch;font:500 clamp(16px,1.5vw,18px)/1.5 var(--sans)}
+.heads-up h2{font:400 clamp(54px,11vw,150px)/.93 var(--anton);text-transform:uppercase}
+.heads-up p{max-width:44ch;font:500 clamp(18px,2vw,24px)/1.45 var(--sans)}
 /* v10: hero words, facts, band clock, rules, venue */
 .hero{justify-content:flex-start;padding-bottom:0}
 .hero-top{margin-bottom:auto}
@@ -302,8 +327,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   .rail{width:auto;max-width:100%;overflow-x:auto;transform:none!important;scroll-snap-type:x mandatory}
   .ticket{scroll-snap-align:start}
   .pin-hint span::after{content:" / swipe"}
-  .heads-up{height:auto;padding:clamp(48px,8vw,96px) 0}
-  .heads-up .wrap{position:static;height:auto;padding:0}
+  .heads-up{height:auto}
+  .heads-up-panel{position:static;height:auto;min-height:0;overflow:visible;transform:none!important;transition:none}
+  .heads-up .wrap{padding:clamp(48px,8vw,96px) var(--pad)}
 }
 @media (max-width:520px){
   .strip .mono.hide-s{display:none}
@@ -327,8 +353,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   .rail{width:auto;max-width:100%;overflow-x:auto;transform:none!important;scroll-snap-type:x mandatory}
   .ticket{scroll-snap-align:start}
   .pin-hint span::after{content:" / swipe"}
-  .heads-up{height:auto;padding:clamp(48px,8vw,96px) 0}
-  .heads-up .wrap{position:static;height:auto;padding:0}
+  .heads-up{height:auto}
+  .heads-up-panel{position:static;height:auto;min-height:0;overflow:visible;transform:none!important;transition:none}
+  .heads-up .wrap{padding:clamp(48px,8vw,96px) var(--pad)}
 }
 </style>
  </head>
@@ -588,7 +615,7 @@ ul,ol{margin:0;padding:0;list-style:none}
     </div>
    </section>
    <!-- LIVE MAP -->
-   <section class="sec" id="map" aria-labelledby="map-title" style="padding-top:clamp(80px,10vw,140px)">
+   <section class="sec" id="map" aria-labelledby="map-title" style="padding-top:clamp(80px,10vw,140px);padding-bottom:0">
     <div class="wrap">
      <div class="sec-head rv">
       <p class="mono">Live map</p>
@@ -596,11 +623,13 @@ ul,ol{margin:0;padding:0;list-style:none}
        <br>
        <span class="lime">One college.</span></h2>
      </div>
+    </div>
+    <div class="map-transition">
      <div class="mapwrap rv">
       <div class="missions" role="group" aria-label="Choose a route to show">
        <button type="button" data-mission="all" aria-pressed="true" style="--mc:var(--paper)"><span class="sw"></span><strong>All routes</strong><small>Everything at once</small></button> <button type="button" data-mission="metro" aria-pressed="false" style="--mc:var(--cyan)"><span class="sw"></span><strong>Metro</strong><small>Siddhivinayak to college</small></button> <button type="button" data-mission="bus" aria-pressed="false" style="--mc:var(--violet)"><span class="sw"></span><strong>Bus</strong><small>Hanuman Mandir via Agar Bazar</small></button> <button type="button" data-mission="taxi" aria-pressed="false" style="--mc:var(--amber)"><span class="sw"></span><strong>Taxi</strong><small>Dadar Station via Agar Bazar</small></button> <button type="button" data-mission="walk" aria-pressed="false" style="--mc:var(--lime)"><span class="sw"></span><strong>Walk</strong><small>Dadar Station to college</small></button>
       </div>
-      <div>
+      <div class="map-visual">
        <div id="live-map" role="region" aria-label="Map of Dadar West showing the four routes to Kirti M. Doongursee College"></div>
        <div class="map-foot">
         <div class="legend mono">
@@ -608,16 +637,18 @@ ul,ol{margin:0;padding:0;list-style:none}
         </div>
         <p class="mono" id="mission-note"><b>All routes</b> · tap a marker for its directions</p>
        </div>
+       <p class="map-caveat">Dashed lines show the order of stops, not the exact road or rail path. Marker positions are approximate. Use Google Maps for actual navigation.</p>
       </div>
      </div>
-     <p class="map-caveat">Dashed lines show the order of stops, not the exact road or rail path. Marker positions are approximate. Use Google Maps for actual navigation.</p>
-    </div>
-   </section>
-   <section class="heads-up" aria-labelledby="heads-up-title">
-    <div class="wrap">
-     <p class="mono">Heads up · before you arrive</p>
-     <h2 id="heads-up-title">Please pack your tiffin.<br>Our canteen is closed.</h2>
-     <p>Due to construction work, please bring your own food and water for the day.</p>
+     <section class="heads-up" aria-labelledby="heads-up-title">
+      <div class="heads-up-panel">
+       <div class="wrap">
+        <p class="mono">Heads up · before you arrive</p>
+        <h2 id="heads-up-title">Please pack your tiffin.<br>Our canteen is closed.</h2>
+        <p>Due to construction work, please bring your own food. Drinking water is available at the college.</p>
+       </div>
+      </div>
+     </section>
     </div>
    </section>
    <!-- RULES -->
@@ -737,12 +768,25 @@ ul,ol{margin:0;padding:0;list-style:none}
   /* scroll-driven: ticker, progress, pinned rail, back to top */
   var progress = $('#progress'), toTop = $('#to-top');
   var ticker = $('.ticker'), tickerTrack = $('#ticker');
+  var mapTransition = $('.map-transition'), mapTransitionPinned = false;
+  var headsUp = $('.heads-up'), headsUpEntered = false;
   var pin = $('#routes'), stage = $('#pin-stage'), rail = $('#rail');
   var rulesPin = $('#rules'), ruleCards = $$('.rule', $('#rule-grid'));
   var count = $('#count'), hint = $('.pin-hint i b');
   var lastIdx = -1;
   var cards = $$('.ticket[data-route]', rail);
   var rulesPinned = false;
+  function syncMapTransition() {
+    var shouldPin = !reduce && window.innerHeight > 600;
+    if (shouldPin === mapTransitionPinned) return;
+    mapTransitionPinned = shouldPin;
+    mapTransition.classList.toggle('is-pinned', mapTransitionPinned);
+    headsUp.classList.toggle('rise-ready', mapTransitionPinned);
+    if (!mapTransitionPinned) {
+      headsUpEntered = false;
+      headsUp.classList.remove('in');
+    }
+  }
   function syncRulesPin() {
     var shouldPin = !reduce && window.innerHeight > 600;
     if (shouldPin === rulesPinned) return;
@@ -765,6 +809,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   }
   function frame() {
     var y = window.scrollY, vh = window.innerHeight;
+    var headsUpTop = headsUpEntered ? null : headsUp.getBoundingClientRect().top;
     if (!reduce && vh > 600 && rail.scrollLeft) rail.scrollLeft = 0;
     var max = document.documentElement.scrollHeight - vh;
     var tickerX = null, ruleStates = null, routeState = null;
@@ -831,6 +876,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 
     progress.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
     toTop.classList.toggle('show', y > vh * 0.8);
+    if (mapTransitionPinned && !headsUpEntered && headsUpTop <= 12) {
+      headsUpEntered = true;
+      headsUp.classList.add('in');
+    }
     if (tickerX !== null) tickerTrack.style.setProperty('--ticker-x', tickerX);
     if (ruleStates) {
       ruleStates.forEach(function (state, i) {
@@ -854,7 +903,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   }
   var raf = false;
   window.addEventListener('scroll', function () { if (!raf) { raf = true; requestAnimationFrame(function () { frame(); raf = false; }); } }, { passive: true });
-  window.addEventListener('resize', function () { syncRulesPin(); frame(); });
+  window.addEventListener('resize', function () { syncMapTransition(); syncRulesPin(); frame(); });
   rail.addEventListener('scroll', function () {
     if (!reduce && window.innerHeight > 600) return;
     var left = rail.getBoundingClientRect().left;
@@ -866,6 +915,7 @@ ul,ol{margin:0;padding:0;list-style:none}
     count.textContent = '0' + (idx + 1);
     hint.style.setProperty('--hp', maxScroll > 0 ? (rail.scrollLeft / maxScroll).toFixed(4) : 0);
   }, { passive: true });
+  syncMapTransition();
   syncRulesPin();
   frame();
   toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });

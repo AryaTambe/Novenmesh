@@ -24,6 +24,9 @@
 - Checked the full-width ticker and pinned Rules cards at mobile and desktop sizes; sampled the new mobile transition to confirm the gentler movement, no blank handoff, and one settled card at a time.
 - Added a compact final footer credit for NAVONMESH with a heart-symbol maker credit and LinkedIn/GitHub links kept together.
 - Removed the trial college logo and centered the smaller NAVONMESH mark on mobile.
+- Changed the map-to-notice sequence into a pinned scroll scene: the map stays behind the notice as it rises from below, then both move up to reveal Rules. Added a viewport-fit layout for the pinned map and notice.
+- Checked the pinned transition at phone and desktop sizes, verified that the note exits into Rules without horizontal overflow, and confirmed the short-height and reduced-motion fallbacks.
+- Clarified that participants need to bring food only; drinking water is available at the college.
 
 ## Next
 - Recheck on the user's device and continue with any remaining visual feedback.
