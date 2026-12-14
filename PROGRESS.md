@@ -27,6 +27,7 @@
 - Changed the map-to-notice sequence into a pinned scroll scene: the map stays behind the notice as it rises from below, then both move up to reveal Rules. Added a viewport-fit layout for the pinned map and notice.
 - Checked the pinned transition at phone and desktop sizes, verified that the note exits into Rules without horizontal overflow, and confirmed the short-height and reduced-motion fallbacks.
 - Clarified that participants need to bring food only; drinking water is available at the college.
+- Kept the final Rules card visible through the end of the pinned sequence so it scrolls away with the section instead of fading early.
 
 ## Next
 - Recheck on the user's device and continue with any remaining visual feedback.
