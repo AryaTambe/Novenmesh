@@ -28,6 +28,7 @@
 - Checked the pinned transition at phone and desktop sizes, verified that the note exits into Rules without horizontal overflow, and confirmed the short-height and reduced-motion fallbacks.
 - Clarified that participants need to bring food only; drinking water is available at the college.
 - Kept the final Rules card visible through the end of the pinned sequence so it scrolls away with the section instead of fading early.
+- Replaced the generic favicon with the NAVONMESH logo mark and added Open Graph/Twitter share metadata with clearer hackathon venue and directions text.
 
 ## Next
 - Recheck on the user's device and continue with any remaining visual feedback.
